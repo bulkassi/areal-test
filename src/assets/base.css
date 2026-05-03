@@ -1,0 +1,15 @@
+font-face {
+  font-family: 'Speedee';
+  src: url('./fonts/SPEEDEE-REGULAR.TTF') format('truetype');
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+button {
+  cursor: pointer;
+}

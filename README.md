@@ -1,44 +1,38 @@
-# areal-test
+# Управление проектами и изображениями
 
-This template should help get you started developing with Vue 3 in Vite.
+Данный проект был реализован в рамках выполнения тестового задания для компании "Ареал" и представляет собой веб-приложения для управления проектами (коллекциями изображений): создание/просмотр/удаление проектов, при просмотре - загрузка в проект или удаление из него изображений, представляемых в приложении в виде миниатюр.
 
-## Recommended IDE Setup
+## Стек
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+- **Фронтенд**:
+  - **Основной фреймворк** - Vue 3
+  - **Инструмент сборки** - Vite
+  - **Стилизация** - TailwindCSS
+- **Деплой**: Docker + nginx
 
-## Recommended Browser Setup
+Для хранения данных о проектах и изображениях используется localStorage. Информация обо всех проектах и их изображениях (data URL'ы) сохраняются под ключом `projects` и имеет следующий вид:
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
+```js
+{
+  id: "unique-id",
+  name: "Project Name",
+  images: [
+    { id: "img-id", name: "filename.jpg", url: "data:image/jpeg;base64,..." }
+  ],
+  createdAt: "2024-01-01T12:00:00.000Z"
+}
 ```
 
-### Compile and Hot-Reload for Development
+## Запуск проекта
+
+В корне проекта запустите следующие команды:
 
 ```sh
-npm run dev
+# Собрать образ
+docker build -t areal-test:latest .
+
+# Запустить контейнер
+docker run -p 8080:80 areal-test:latest
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+Приложение будет доступно по `http://localhost:8080/`.

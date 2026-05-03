@@ -1,0 +1,32 @@
+@import 'tailwindcss';
+
+@layer base {
+  body {
+    min-height: 100vh;
+    font-family: 'Speedee', sans-serif;
+  }
+
+  #app {
+    min-height: 100vh;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      'sidebar header'
+      'sidebar main';
+  }
+
+  header {
+    grid-area: header;
+  }
+
+  aside {
+    grid-area: sidebar;
+  }
+
+  main {
+    grid-area: main;
+  }
+}
