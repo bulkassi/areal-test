@@ -76,6 +76,7 @@ export function useProjects() {
           name: file.name,
           url: dataUrl,
           createdAt: new Date().toISOString(),
+          annotations: [],
         }
         project.images.push(image)
         newImages.push(image)
@@ -94,6 +95,74 @@ export function useProjects() {
         project.images.splice(index, 1)
         saveProjects()
       }
+    },
+
+    getAnnotations(projectId, imageId) {
+      const project = state.projects.find((p) => p.id === projectId)
+      if (!project) return []
+
+      const image = project.images.find((img) => img.id === imageId)
+      return image?.annotations || []
+    },
+
+    addAnnotation(projectId, imageId, annotation) {
+      const project = state.projects.find((p) => p.id === projectId)
+      if (!project) return
+
+      const image = project.images.find((img) => img.id === imageId)
+      if (!image) return
+
+      if (!image.annotations) {
+        image.annotations = []
+      }
+
+      const nextAnnotation = {
+        ...annotation,
+        id: annotation.id || generateId(),
+      }
+
+      image.annotations.push(nextAnnotation)
+      saveProjects()
+      return nextAnnotation
+    },
+
+    updateAnnotation(projectId, imageId, annotation) {
+      const project = state.projects.find((p) => p.id === projectId)
+      if (!project) return
+
+      const image = project.images.find((img) => img.id === imageId)
+      if (!image || !image.annotations) return
+
+      const index = image.annotations.findIndex((item) => item.id === annotation.id)
+      if (index !== -1) {
+        image.annotations.splice(index, 1, { ...annotation })
+        saveProjects()
+      }
+    },
+
+    deleteAnnotation(projectId, imageId, annotationId) {
+      const project = state.projects.find((p) => p.id === projectId)
+      if (!project) return
+
+      const image = project.images.find((img) => img.id === imageId)
+      if (!image || !image.annotations) return
+
+      const index = image.annotations.findIndex((item) => item.id === annotationId)
+      if (index !== -1) {
+        image.annotations.splice(index, 1)
+        saveProjects()
+      }
+    },
+
+    setAnnotations(projectId, imageId, annotations) {
+      const project = state.projects.find((p) => p.id === projectId)
+      if (!project) return
+
+      const image = project.images.find((img) => img.id === imageId)
+      if (!image) return
+
+      image.annotations = Array.isArray(annotations) ? annotations.map((item) => ({ ...item })) : []
+      saveProjects()
     },
 
     getProject(projectId) {

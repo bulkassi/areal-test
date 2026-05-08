@@ -56,7 +56,7 @@ function handleDeleteProject(projectId) {
           type="submit"
         >
           <CreateFolderIcon class="size-5 fill-current" />
-          Создать
+          Создать проект
         </button>
       </form>
     </div>

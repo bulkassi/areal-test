@@ -12,7 +12,7 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['image-deleted'])
+const emit = defineEmits(['image-deleted', 'annotate'])
 
 function handleImageDeleted() {
   emit('image-deleted')
@@ -27,6 +27,7 @@ function handleImageDeleted() {
       :image="image"
       :project-id="projectId"
       @delete="handleImageDeleted"
+      @annotate="(payload) => emit('annotate', payload)"
     />
   </div>
 </template>
